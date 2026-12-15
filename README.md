@@ -1,6 +1,6 @@
 # College-town home sales report
 
-A responsive, browser-based report exploring home-sale prices, market timing, property taxes, monthly sales, and campus proximity across 18 cities and 11 campus areas. The site is plain HTML, CSS, and JavaScript; GitHub Pages serves it directly from the repository root.
+A responsive, browser-based publication exploring home-sale prices, market timing, property taxes, monthly sales, and campus proximity across 18 cities and 11 campus areas. The site is plain HTML, CSS, and JavaScript; GitHub Pages serves it directly from the repository root. Inter and JetBrains Mono are loaded from Google Fonts, with system-font fallbacks.
 
 ## Explore the data
 
@@ -12,12 +12,16 @@ The light/dark toggle changes page, form, map, and chart styling. Q1–Q6 remain
 
 ## Questions
 
-The report contains ten sections:
+The report contains ten numbered questions, plus the interactive Explorer, Insights, and Data & Methods:
 
 - **Q1–Q6** show fixed comparisons calculated from the full dataset, independent of explorer controls: city medians, mean/median gaps, mean-price rank changes, 2024–2025 campus-area median-price changes, campus-area days on market, and aggregate property-tax burden.
 - **Q7–Q10** update when you change bedroom, price, city, year, or campus selections: city prices by exact bedroom count, days on market by price range, monthly sales by city and year, and campus distance by budget and minimum bedrooms.
 
-Charts include horizontal bar comparisons, connected rank dots, a slope chart, a monthly line chart, and a sale-level scatter plot. Hover chart marks for values; chart rows and selected SVG points also support keyboard focus.
+Charts include horizontal bar comparisons, connected rank dots, a slope chart, a monthly line chart, and a sale-level scatter plot. Chart marks use formatted values, contextual tooltips, and winner or selected-place highlights; chart rows and selected SVG points also support keyboard focus. Loading and zero-result states are announced to assistive technology.
+
+## Insights
+
+P1 compares the full recorded-price distribution with the valid-price scope and calculates the resulting median, mean, and city mean-rank changes from the CSV at page load. P2 explains a review workflow for AI-assisted analysis: ground the request in the data dictionary, check formulas and edge cases, and verify the resulting page before publishing.
 
 ## Calculation rules
 
