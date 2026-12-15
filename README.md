@@ -2,6 +2,14 @@
 
 A responsive, browser-based report exploring home-sale prices, market timing, property taxes, monthly sales, and campus proximity across 18 cities and 11 campus areas. The site is plain HTML, CSS, and JavaScript; GitHub Pages serves it directly from the repository root.
 
+## Explore the data
+
+The **Explore the Data** section filters valid-price sales by campus, city, sale year, exact bedroom count, price, living area, distance, year built, and reported garage/basement/fireplace features. Its KPIs, campus price chart, city-coordinate map, side-by-side comparison, and sortable, paginated listing table respond to the active filters. Clicking a city on the map selects it in the Explorer.
+
+Garage, basement, and fireplace filters distinguish **Unknown** (a blank source value) from **No**. The dual-handle range control stays synchronized with its numeric bounds. Explorer filter, comparison, table-sort, page, and theme state are encoded in the URL query string for sharing. The map uses city median coordinates computed from the dataset; it does not depend on external map tiles.
+
+The light/dark toggle changes page, form, map, and chart styling. Q1–Q6 remain independent of Explorer filters, and Q7–Q10 retain their own question-specific controls.
+
 ## Questions
 
 The report contains ten sections:
@@ -23,6 +31,8 @@ Charts include horizontal bar comparisons, connected rank dots, a slope chart, a
 - Means are displayed to cents. Medians retain half-dollar values when present.
 
 The source contains implausible sale prices, missing listing/contract dates, and non-unique street addresses. Results follow the scopes shown with each question; reported values have not been independently verified against county records. See [`docs/data_description_sheet.md`](docs/data_description_sheet.md) for the full field descriptions and data notes.
+
+In the Explorer, blank living-area and year-built values are included when the range is left at its full dataset extent and excluded when narrowed. Missing listing or contract dates do not contribute a days-on-market value.
 
 ## Data and publishing
 
