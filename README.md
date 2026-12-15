@@ -1,51 +1,33 @@
-# [Your site's title]
+# College-town home sales report
 
-## Start here (delete this section before you submit)
+A responsive, browser-based report exploring home-sale prices, market timing, property taxes, monthly sales, and campus proximity across 18 cities and 11 campus areas. The site is plain HTML, CSS, and JavaScript; GitHub Pages serves it directly from the repository root.
 
-This repository is your starting point for the Home Sales case. It already holds the dataset, its description sheet, project instructions for your AI coding agent, and outlines of the README and agent log that the case asks for.
+## Questions
 
-1. **Turn on GitHub Pages.** In this repository, open **Settings**, then **Pages**. Under "Build and deployment," set **Source** to **GitHub Actions**. GitHub may suggest workflows to add. Skip them: this repository already has one, `.github/workflows/pages.yml`.
-2. **Publish for the first time.** Open the **Actions** tab, choose **Publish site to GitHub Pages** in the sidebar, click **Run workflow**, then click **Run workflow** again to confirm. If the tab already shows a failed run from when you created the repository, that's expected: Pages wasn't turned on yet. When the new run shows a green check, your site is at `https://your-username.github.io/your-repo-name/`. It shows a placeholder page until you replace `index.html`.
+The report contains ten sections:
 
-    From then on, every push to the main branch publishes the site within a few minutes. If the live site doesn't show a change, open the **Actions** tab. A red X means the publish failed, and the run's log says why.
-3. **Open the repository in your AI coding agent.** Its project instructions are in `AGENTS.md`. If your agent reads its instructions from a file with a different name, check its documentation and copy `AGENTS.md` to that name. Add to the instructions as you learn what your agent needs.
-4. **Read `docs/data_description_sheet.md`** before you ask the agent for any analysis.
-5. **Build in small steps,** as the setup guide describes. Add an entry to `AGENT_LOG.md` each time you work with the agent.
-6. **Fill in every section below** before you submit.
+- **Q1–Q6** show fixed comparisons calculated from the full dataset, independent of explorer controls: city medians, mean/median gaps, mean-price rank changes, 2024–2025 campus-area median-price changes, campus-area days on market, and aggregate property-tax burden.
+- **Q7–Q10** update when you change bedroom, price, city, year, or campus selections: city prices by exact bedroom count, days on market by price range, monthly sales by city and year, and campus distance by budget and minimum bedrooms.
 
-| Path | What it is |
-|---|---|
-| `index.html` | A placeholder page. Replace it with your site. |
-| `data/college_town_home_sales.csv` | The dataset, version 1.0: 35,442 rows. Your site reads this file. |
-| `data/college_town_home_sales.xlsx`, `.sqlite`, `.duckdb`, `.parquet` | The same data in Excel, SQLite, DuckDB and Parquet formats, with identical values |
-| `docs/data_description_sheet.md` | What every column means, and five problems in the data |
-| `AGENTS.md` | Project instructions for your AI coding agent |
-| `AGENT_LOG.md` | Your agent log |
-| `scripts/` | Scripts that make smaller data files for the site |
-| `.github/workflows/pages.yml` | Publishes the site to GitHub Pages each time you push to main. It publishes your files as they are. If you switch to a framework that needs a build step, have your agent update it. |
+Charts include horizontal bar comparisons, connected rank dots, a slope chart, a monthly line chart, and a sale-level scatter plot. Hover chart marks for values; chart rows and selected SVG points also support keyboard focus.
 
-Don't edit any of the five dataset files. Your site needs only the CSV file. The other formats make it easier to check numbers a second way, for example with a pivot table in Excel or a SQL query on the SQLite file. In SQLite and DuckDB, the table is named `home_sales`.
+## Calculation rules
 
-## What this site is for
+- Unless a question explicitly says otherwise, a valid sale price is from **$10,000 to $5,000,000 inclusive**.
+- Every CSV row is a sale. Rows are never deduplicated by street address; `listing_id` identifies a row.
+- A city is grouped by both `city` and `state`. A campus area is grouped by `university`.
+- Days on market is the calendar-day difference `contract_date - list_date`, calculated only when both dates are present. Missing dates are excluded, not treated as zero.
+- Sale year and month come from `sale_date`. Q9 explicitly includes all rows with a sale date, regardless of price.
+- Q2 and the all-row side of Q3 explicitly use every row with no price rule. Q3 ranks city means from highest to lowest, using competition ranks for ties.
+- Q6 includes valid-price sales whose `tax_annual_amount` is greater than zero and less than 10% of `sale_price`; its ratio uses the tax and sale-price sums from those same rows.
+- Means are displayed to cents. Medians retain half-dollar values when present.
 
-_Replace this line with your site's question and audience, or a short description of the site._
+The source contains implausible sale prices, missing listing/contract dates, and non-unique street addresses. Results follow the scopes shown with each question; reported values have not been independently verified against county records. See [`docs/data_description_sheet.md`](docs/data_description_sheet.md) for the full field descriptions and data notes.
 
-## Live site
+## Data and publishing
 
-https://your-username.github.io/your-repo-name/
-
-## Data notes
-
-_Replace this line. Say which rows you left out and why, and how each figure on the site is defined. "Five things that will bite you" in the description sheet lists the problems to cover._
-
-## Tools we used
-
-_Replace this line with your AI coding agent or agents, and any libraries and other tools you used._
+The page reads [`data/college_town_home_sales.csv`](data/college_town_home_sales.csv) using a relative path and calculates its results in the browser. Serve the repository over HTTP or use its GitHub Pages site; opening the HTML directly as a local file may prevent the browser from loading the CSV. The existing Pages workflow publishes the repository files as-is when `main` is updated.
 
 ## Citation
 
 College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
-
-## Who did what
-
-_For teams: replace this line with each member's name and what they did. If you worked alone, delete this section._
